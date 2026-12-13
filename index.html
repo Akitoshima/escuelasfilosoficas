@@ -1956,4 +1956,19 @@ if(ready){
 })();
 </script>
 
+<button type="button" class="soc-fab" id="full-fab" style="left:12px;right:auto" aria-label="Pantalla completa">⛶ Pantalla completa</button>
+<script>
+(function(){
+  var b=document.getElementById("full-fab"), e=document.documentElement;
+  var pedir=e.requestFullscreen||e.webkitRequestFullscreen;
+  var salir=document.exitFullscreen||document.webkitExitFullscreen;
+  if(!pedir){ b.hidden=true; return; }
+  function activa(){ return document.fullscreenElement||document.webkitFullscreenElement; }
+  b.addEventListener("click",function(){ if(activa()) salir.call(document); else pedir.call(e); });
+  function pintar(){ b.textContent=activa()?"✕ Salir":"⛶ Pantalla completa"; }
+  document.addEventListener("fullscreenchange",pintar);
+  document.addEventListener("webkitfullscreenchange",pintar);
+})();
+</script>
+
 </body></html>
